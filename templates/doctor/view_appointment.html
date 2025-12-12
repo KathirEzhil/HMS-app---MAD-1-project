@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Appointment Details</h2>
+<hr>
+
+<h4>Patient Information</h4>
+<p><strong>Name:</strong> {{ user.name }}</p>
+<p><strong>Age:</strong> {{ patient.age }}</p>
+<p><strong>Gender:</strong> {{ patient.gender }}</p>
+<p><strong>Address:</strong> {{ patient.address }}</p>
+
+<hr>
+
+<h4>Visit Details</h4>
+<p><strong>Reason:</strong> {{ appt.reason }}</p>
+<p><strong>Date & Time:</strong> {{ appt.appointment_time }}</p>
+
+<hr>
+
+<h4>Past Visit Records</h4>
+{% if past %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Diagnosis</th>
+            <th>Prescription</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in past %}
+        <tr>
+            <td>{{ p.appointment_time }}</td>
+            <td>{{ p.diagnosis or '-' }}</td>
+            <td>{{ p.prescription or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No previous history.</p>
+{% endif %}
+
+<hr>
+
+<h4>Complete Appointment</h4>
+<form method="POST" action="{{ url_for('main.update_appointment', id=appt.id) }}">
+    <div class="mb-3">
+        <label>Diagnosis</label>
+        <textarea name="diagnosis" class="form-control" required>{{ appt.diagnosis }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Prescription</label>
+        <textarea name="prescription" class="form-control">{{ appt.prescription }}</textarea>
+    </div>
+
+    <input type="hidden" name="status" value="Completed">
+
+    <button class="btn btn-success">Mark Completed</button>
+</form>
+
+{% endblock %}

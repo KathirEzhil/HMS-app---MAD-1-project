@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h3>Set Availability</h3>
+  <form method="post" class="row g-3">
+    {{ form.hidden_tag() }}
+    <div class="col-md-3">{{ form.date.label }} {{ form.date(class="form-control") }}</div>
+    <div class="col-md-3">{{ form.start_time.label }} {{ form.start_time(class="form-control") }}</div>
+    <div class="col-md-3">{{ form.end_time.label }} {{ form.end_time(class="form-control") }}</div>
+    <div class="col-md-2">{{ form.slot_minutes.label }} {{ form.slot_minutes(class="form-control") }}</div>
+    <div class="col-md-1">{{ form.submit(class="btn btn-success mt-3") }}</div>
+  </form>
+{% endblock %}

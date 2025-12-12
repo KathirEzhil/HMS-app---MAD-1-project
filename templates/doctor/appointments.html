@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">My Appointments</h2>
+
+<ul class="nav nav-tabs">
+  <li class="nav-item">
+    <a class="nav-link active" data-bs-toggle="tab" href="#today">Today</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" href="#upcoming">Upcoming</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" href="#past">Past</a>
+  </li>
+</ul>
+
+<div class="tab-content mt-3">
+
+  <!-- TODAY -->
+  <div class="tab-pane fade show active" id="today">
+      {% include "doctor/sections/today.html" %}
+  </div>
+
+  <!-- UPCOMING -->
+  <div class="tab-pane fade" id="upcoming">
+      {% include "doctor/sections/upcoming.html" %}
+  </div>
+
+  <!-- PAST -->
+  <div class="tab-pane fade" id="past">
+      {% include "doctor/sections/past.html" %}
+  </div>
+
+</div>
+
+{% endblock %}

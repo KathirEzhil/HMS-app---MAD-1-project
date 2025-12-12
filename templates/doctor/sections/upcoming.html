@@ -1,0 +1,30 @@
+<h4>Upcoming Appointments</h4>
+
+<table class="table table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>Patient</th>
+      <th>Date & Time</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+  {% if upcoming %}
+    {% for a in upcoming %}
+      <tr>
+        <td>{{ a.patient.user.name }}</td>
+        <td>{{ a.appointment_time }}</td>
+        <td><span class="badge bg-primary">{{ a.status }}</span></td>
+        <td>
+          <a href="{{ url_for('main.update_appointment', id=a.id) }}"
+             class="btn btn-sm btn-primary">Update</a>
+        </td>
+      </tr>
+    {% endfor %}
+  {% else %}
+    <tr><td colspan="4" class="text-center">No upcoming appointments</td></tr>
+  {% endif %}
+  </tbody>
+</table>

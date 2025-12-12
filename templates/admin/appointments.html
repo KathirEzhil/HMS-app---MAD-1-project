@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>All Appointments</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.patient.user.name if a.patient and a.patient.user else '—' }}</td>
+                <td>{{ a.doctor.user.name if a.doctor and a.doctor.user else '—' }}</td>
+                <td>{{ a.appointment_time }}</td>
+                <td>
+                    {% if a.status == 'Booked' %}
+                        <span class="badge bg-primary">{{ a.status }}</span>
+                    {% elif a.status == 'Completed' %}
+                        <span class="badge bg-success">{{ a.status }}</span>
+                    {% elif a.status == 'Cancelled' %}
+                        <span class="badge bg-danger">{{ a.status }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ a.status }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center">No appointments yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

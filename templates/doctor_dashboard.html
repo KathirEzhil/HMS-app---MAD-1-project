@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="fw-bold mb-4">Doctor Dashboard</h2>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center p-4">
+                <h4 class="text-primary">{{ upcoming }}</h4>
+                <p class="text-muted">Upcoming Appointments</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center p-4">
+                <h4 class="text-primary">{{ current_user.name }}</h4>
+                <p class="text-muted">Doctor Name</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center p-4">
+                <h4 class="text-primary">{{ current_user.role }}</h4>
+                <p class="text-muted">Role</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+            <a href="{{ url_for('main.doctor_appointments') }}" 
+               class="btn btn-lg btn-primary w-100">
+                View My Appointments
+            </a>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <a href="{{ url_for('main.logout') }}" 
+               class="btn btn-lg btn-danger w-100">
+                Logout
+            </a>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <a href="{{ url_for('main.edit_doctor_profile') }}" 
+                class="btn btn-secondary mt-3">
+                Edit Profile
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

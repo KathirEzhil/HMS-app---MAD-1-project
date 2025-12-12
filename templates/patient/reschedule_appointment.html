@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Reschedule Appointment with {{ appointment.doctor.user.name }}</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label for="date">Date (YYYY-MM-DD)</label>
+      <input type="date" name="date" id="date" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="time">Time (HH:MM)</label>
+      <input type="time" name="time" id="time" class="form-control" required>
+    </div>
+    <button class="btn btn-primary" type="submit">Reschedule</button>
+    <a class="btn btn-secondary" href="{{ url_for('main.my_appointments') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h3>Search Doctors</h3>
+  <form method="get" class="row g-3 mb-3">
+    <div class="col-md-4"><input name="specialization" class="form-control" placeholder="Specialization"></div>
+    <div class="col-md-3"><input name="date" class="form-control" placeholder="YYYY-MM-DD"></div>
+    <div class="col-md-2"><button class="btn btn-primary">Search</button></div>
+  </form>
+
+  <div>
+    {% for d in doctors %}
+    <div class="card mb-2 p-3">
+      <div class="d-flex justify-content-between">
+        <div>
+          <h5>{{ d.user.name }} <small class="text-muted">({{ d.specialization }})</small></h5>
+          <p>{{ d.bio or '' }}</p>
+        </div>
+        <div>
+          {% if date and slots[d.id] %}
+            <form method="post" action="{{ url_for('main.book_appointment') }}">
+              <input type="hidden" name="doctor_id" value="{{ d.id }}">
+              <input type="hidden" name="date" value="{{ date }}">
+              <div class="mb-1">
+                <select name="time" class="form-select mb-2">
+                  {% for s in slots[d.id] %}
+                    <option value="{{ s }}">{{ s }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <button class="btn btn-success">Book</button>
+            </form>
+          {% elif date %}
+            <p>No slots available on {{ date }}</p>
+          {% else %}
+            <small>Enter a date to view slots (YYYY-MM-DD)</small>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% else %}
+      <p>No doctors found.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

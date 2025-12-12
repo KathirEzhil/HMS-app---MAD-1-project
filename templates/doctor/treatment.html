@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h3>Complete Appointment</h3>
+  <p>Patient: <strong>{{ appt.patient.user.name }}</strong></p>
+  <p>Date: {{ appt.date }} Time: {{ appt.time.strftime('%H:%M') }}</p>
+
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.diagnosis.label }} {{ form.diagnosis(class="form-control", rows=3) }}</div>
+    <div class="mb-3">{{ form.prescription.label }} {{ form.prescription(class="form-control", rows=3) }}</div>
+    <div class="mb-3">{{ form.notes.label }} {{ form.notes(class="form-control", rows=3) }}</div>
+    <div class="mb-3">{{ form.submit(class="btn btn-primary") }}</div>
+  </form>
+{% endblock %}

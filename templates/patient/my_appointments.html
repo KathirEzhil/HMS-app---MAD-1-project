@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">My Appointments</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Doctor</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+            <th>Diagnosis</th>
+            <th>Prescription</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for ap in appointments %}
+        <tr>
+            <td>{{ ap.doctor.user.name }}</td>
+            <td>{{ ap.appointment_time }}</td>
+
+            <td>
+                {% if ap.status == 'Booked' %}
+                    <span class="badge bg-primary">Booked</span>
+                {% elif ap.status == 'Completed' %}
+                    <span class="badge bg-success">Completed</span>
+                {% elif ap.status == 'Cancelled' %}
+                    <span class="badge bg-danger">Cancelled</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">{{ ap.status }}</span>
+                {% endif %}
+            </td>
+
+            <td>{{ ap.diagnosis or '—' }}</td>
+            <td>{{ ap.prescription or '—' }}</td>
+
+            <td>
+                {% if ap.status == 'Booked' %}
+                    
+                    <!-- Reschedule -->
+                    <a href="{{ url_for('main.reschedule_appointment', id=ap.id) }}"
+                       class="btn btn-sm btn-warning mb-1">
+                        Reschedule
+                    </a>
+
+                    <!-- Cancel -->
+                    <form action="{{ url_for('main.cancel_appointment', id=ap.id) }}"
+                          method="POST" style="display:inline;">
+                        <button class="btn btn-sm btn-danger"
+                                onclick="return confirm('Cancel this appointment?');">
+                            Cancel
+                        </button>
+                    </form>
+
+                {% else %}
+                    <span class="text-muted">No actions</span>
+                {% endif %}
+            </td>
+
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

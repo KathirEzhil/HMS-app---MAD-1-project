@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Edit Profile</h2>
+
+    <form method="POST">
+
+        <!-- SPECIALIZATION -->
+        <div class="mb-3">
+            <label class="form-label">Specialization</label>
+            <input type="text" name="specialization"
+                   value="{{ doctor.specialization }}"
+                   class="form-control" required>
+        </div>
+
+        <h4 class="mt-4">Availability</h4>
+
+        {% for day, slots in doctor.availability.items() %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">{{ day }}</label>
+
+                <!-- existing slots -->
+                {% for slot in slots %}
+                    <div class="input-group mb-2">
+                        <input type="text" name="{{ day }}" class="form-control" value="{{ slot }}">
+                    </div>
+                {% endfor %}
+
+                <!-- one empty field for adding new slot -->
+                <div class="input-group mb-2">
+                    <input type="text" name="{{ day }}" class="form-control" placeholder="Add slot e.g. 09:00–11:00">
+                </div>
+            </div>
+        {% endfor %}
+
+        <button class="btn btn-primary mt-3" type="submit">Save Changes</button>
+
+    </form>
+</div>
+
+{% endblock %}

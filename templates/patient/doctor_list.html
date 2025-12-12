@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Find Doctors</h2>
+
+<form method="GET" class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <input type="text" name="search" value="{{ search }}" class="form-control"
+               placeholder="Search doctor by name">
+    </div>
+
+    <div class="col-md-3">
+        <select name="specialization" class="form-select">
+            <option value="">All Specializations</option>
+            {% for s in specializations %}
+                <option value="{{ s }}" {% if selected_specialization == s %}selected{% endif %}>
+                    {{ s }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <select name="availability" class="form-select">
+            <option value="">All Days</option>
+            {% for a in availabilities %}
+                <option value="{{ a }}" {% if selected_availability == a %}selected{% endif %}>
+                    {{ a }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Filter</button>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Availability</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d.user.name }}</td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.availability }}</td>
+            <td>
+                <a href="{{ url_for('main.book_appointment', doctor_id=d.id) }}" class="btn btn-sm btn-success">
+                    Book Appointment
+                </a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4" class="text-center text-muted">No doctors found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

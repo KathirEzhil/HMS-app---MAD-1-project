@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Update Appointment</h2>
+  <form method="POST" action="{{ url_for('main.update_appointment', id=appointment.id) }}">
+    <div class="mb-3">
+      <label class="form-label">Status</label>
+      <select name="status" class="form-select">
+        <option {% if appointment.status=='Booked' %}selected{% endif %}>Booked</option>
+        <option {% if appointment.status=='Completed' %}selected{% endif %}>Completed</option>
+        <option {% if appointment.status=='Cancelled' %}selected{% endif %}>Cancelled</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Diagnosis</label>
+      <textarea name="diagnosis" class="form-control">{{ appointment.diagnosis or '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Prescription</label>
+      <textarea name="prescription" class="form-control">{{ appointment.prescription or '' }}</textarea>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+    <a href="{{ url_for('main.doctor_appointments') }}" class="btn btn-secondary">Back</a>
+  </form>
+</div>
+{% endblock %}

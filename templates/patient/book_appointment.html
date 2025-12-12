@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Book Appointment with {{ doctor.user.name }}</h2>
+
+<form method="POST" class="card p-4 shadow-sm" style="max-width: 500px;">
+    
+    <label class="form-label">Select Date</label>
+    <input type="date" name="date" class="form-control mb-3" required>
+
+    <label class="form-label">Select Time</label>
+    <input type="time" name="time" class="form-control mb-3" required>
+
+    <label class="form-label">Reason for Visit</label>
+    <textarea name="reason" class="form-control mb-3" required></textarea>
+
+    <button class="btn btn-primary">Book Appointment</button>
+</form>
+
+{% endblock %}
